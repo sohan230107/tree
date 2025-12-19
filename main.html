@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Family Site - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Arial, sans-serif;}
+    body{background:#f5f5f5;}
+    header{background:#ffffff;border-bottom:1px solid #ddd;}
+
+    .nav-bar{
+      max-width:1100px;margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:10px 15px;
+    }
+    .nav-left{display:flex;align-items:center;gap:25px;}
+    .logo{
+      width:50px;height:50px;border-radius:50%;
+      border:2px solid #333;display:flex;align-items:center;
+      justify-content:center;font-weight:bold;
+    }
+    .nav-links{display:flex;gap:20px;align-items:center;}
+    .nav-links a{text-decoration:none;color:#333;font-weight:500;}
+    .dropdown{position:relative;}
+    .dropdown-content{
+      display:none;position:absolute;top:28px;left:0;
+      background:#fff;border:1px solid #ccc;min-width:120px;z-index:2;
+    }
+    .dropdown-content a{
+      display:block;padding:6px 10px;color:#333;text-decoration:none;
+    }
+    .dropdown:hover .dropdown-content{display:block;}
+    .login-btn{
+      padding:6px 14px;border:1px solid #333;
+      background:#eee;cursor:pointer;border-radius:4px;
+    }
+
+    main{max-width:1100px;margin:20px auto;padding:0 15px;}
+    .slider{
+      position:relative;overflow:hidden;
+      height:260px;background:#ddd;
+      border-radius:6px;margin-top:15px;
+    }
+    .slides{
+      display:flex;width:300%;
+      height:100%;transition:transform 0.7s ease;
+    }
+    .slide{
+      width:100%;flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;
+      font-size:28px;font-weight:bold;
+      background:#cce0ff;
+    }
+    .slider-btn{
+      position:absolute;top:50%;transform:translateY(-50%);
+      background:rgba(0,0,0,0.5);color:#fff;border:none;
+      width:32px;height:48px;cursor:pointer;font-size:20px;
+    }
+    .prev{left:5px;}
+    .next{right:5px;}
+
+    footer{
+      background:#fff;border-top:1px solid #ddd;
+      margin-top:20px;
+    }
+    .footer-inner{
+      max-width:1100px;margin:0 auto;
+      padding:10px 15px;font-size:14px;
+      display:flex;justify-content:space-between;flex-wrap:wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-bar">
+      <div class="nav-left">
+        <div class="logo">Logo</div>
+        <nav class="nav-links">
+          <a href="main.html">Home</a>
+          <a href="book.html">Book</a>
+          <a href="familytree.html">Familytree</a>
+          <a href="addinfo.html">AddInfo</a>
+          <a href="events.html">Events</a>
+        </nav>
+      </div>
+      <button class="login-btn">Login</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>Home</h2>
+    <p>Hi, this is some matter about the family website. You can change this text later.</p>
+
+    <div class="slider">
+      <div class="slides" id="slides">
+        <div class="slide">Photo 1</div>
+        <div class="slide">Photo 2</div>
+        <div class="slide">Photo 3</div>
+      </div>
+      <button class="slider-btn prev" onclick="changeSlide(-1)">‹</button>
+      <button class="slider-btn next" onclick="changeSlide(1)">›</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>@Sohan &amp; team</span>
+      <span>Email: sample@mail.com | Helpline: 9876543210</span>
+    </div>
+  </footer>
+
+  <script>
+    let current = 0;
+    function changeSlide(dir){
+      const slides = document.getElementById('slides');
+      const total = slides.children.length;
+      current = (current + dir + total) % total;
+      slides.style.transform = 'translateX(' + (-current*100) + '%)';
+    }
+  </script>
+</body>
+</html>
